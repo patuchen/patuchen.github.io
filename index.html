@@ -126,6 +126,24 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
 .hero-bio { font-size: 15.5px; line-height: 1.82; color: var(--text-mid); max-width: 520px; margin-bottom: 36px; }
 .hero-bio p + p { margin-top: 14px; }
 .hero-bio a { color: var(--rose-dark); }
+.selected { max-width: 520px; margin-bottom: 36px; }
+.selected-label {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-size: 15px; font-weight: 600; color: var(--rose);
+  margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.selected-item { margin-bottom: 14px; }
+.selected-title { font-size: 14.5px; font-weight: 500; line-height: 1.45; }
+.selected-title a { color: var(--text); text-decoration: none; }
+.selected-title a:hover { color: var(--rose); }
+.selected-venue { font-size: 13px; font-style: italic; color: var(--text-light); }
+.pub-badge {
+  display: inline-block; font-size: 10px; font-weight: 600; font-style: normal;
+  letter-spacing: .06em; text-transform: uppercase;
+  background: var(--rose); color: #fff;
+  padding: 2px 8px; border-radius: 3px;
+  margin-left: 6px; vertical-align: middle; white-space: nowrap;
+}
 .hero-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .hero-links a {
   display: inline-flex; align-items: center; gap: 5px;
@@ -173,6 +191,21 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <p>I'm a PhD student at the Institute of Formal and Applied Linguistics, working on evaluating any generated text. My thesis research is mostly focused on LLM hallucinations (no, we have not solved them) and spotting them even when no gold answer is available. I also love doing research with friends on machine translation, multilinguality, dialogue systems, and lately speech processing.</p>
       <p>Before starting my PhD, I spent seven years in industry leading NLP deliveries to clients, mostly focused on process automation. I also tried being a project manager for a year and this experience was surprisingly helpful in my PhD. This year I also organized the WMT shared task on multilingual instruction following.</p>
       <p>Outside of research, I like to clear my head in the gym, in nature, or on aerial hoop (google it, you will not regret it!).</p>
+    </div>
+    <div class="selected">
+      <div class="selected-label">Selected work</div>
+      <div class="selected-item">
+        <div class="selected-title"><a href="https://aclanthology.org/2026.wmt-main.50.pdf" target="_blank" rel="noopener">Findings of the WMT26 Multilingual Instruction Shared Task: Small Models Are Not Yet Polyglots</a></div>
+        <div class="selected-venue">WMT 2026</div>
+      </div>
+      <div class="selected-item">
+        <div class="selected-title"><a href="https://aclanthology.org/2024.inlg-main.44.pdf" target="_blank" rel="noopener">Automatic Metrics in Natural Language Generation: A Survey of Current Evaluation Practices</a></div>
+        <div class="selected-venue">INLG 2024<span class="pub-badge">Best Evaluation Paper</span></div>
+      </div>
+      <div class="selected-item">
+        <div class="selected-title"><a href="https://aclanthology.org/2024.eacl-long.5.pdf" target="_blank" rel="noopener">Leak, Cheat, Repeat: Data Contamination and Evaluation Malpractices in Closed-Source LLMs</a></div>
+        <div class="selected-venue">EACL 2024<span class="pub-badge">Best Paper</span></div>
+      </div>
     </div>
     <div class="hero-links">
       <a href="https://scholar.google.com/citations?user=XApspCQAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
