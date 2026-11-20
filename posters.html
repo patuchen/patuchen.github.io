@@ -247,6 +247,30 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       </div>
     </div>
 
+    <div class="poster-card">
+      <button type="button" class="poster-btn" aria-label="Enlarge poster" onclick="openLightbox(this.firstElementChild.dataset.full, this.firstElementChild.alt, this)"><img class="poster-img" src="posters/is-it-marketing-or-hallucinations-thumb.jpg" data-full="posters/is-it-marketing-or-hallucinations.jpg" alt="Poster: Is it marketing or hallucinations? (HotelCheckSpan)" loading="lazy"></button>
+      <div class="poster-meta">
+        <div class="poster-title">HotelCheckSpan: A Benchmark Dataset for LLM Faithfulness</div>
+        <div class="poster-venue">LREC 2026</div>
+        <div class="poster-links">
+          <a class="poster-link" href="posters/is-it-marketing-or-hallucinations.pdf" target="_blank">PDF</a>
+          <a class="poster-link" href="https://aclanthology.org/2026.lrec-1.782/" target="_blank">Paper</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="poster-card">
+      <button type="button" class="poster-btn" aria-label="Enlarge poster" onclick="openLightbox(this.firstElementChild.dataset.full, this.firstElementChild.alt, this)"><img class="poster-img" src="posters/is-your-llm-a-grammar-snob-thumb.jpg" data-full="posters/is-your-llm-a-grammar-snob.jpg" alt="Poster: Is your LLM a grammar snob?" loading="lazy"></button>
+      <div class="poster-meta">
+        <div class="poster-title">How Important is &#8216;Perfect&#8217; English for Machine Translation Prompts?</div>
+        <div class="poster-venue">Findings of EACL 2026</div>
+        <div class="poster-links">
+          <a class="poster-link" href="posters/is-your-llm-a-grammar-snob.pdf" target="_blank">PDF</a>
+          <a class="poster-link" href="https://aclanthology.org/2026.findings-eacl.38/" target="_blank">Paper</a>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -288,5 +312,7 @@ document.addEventListener('keydown', function(e) {
 });
 (function(){var u='patricia.schmidtova',d='gmail.com',a=u+'@'+d;document.querySelectorAll('.footer-email-js').forEach(function(e){e.href='mailto:'+a;if(e.dataset.show){e.textContent=a;}});})();
 </script>
+<script data-goatcounter="https://patuchen.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
