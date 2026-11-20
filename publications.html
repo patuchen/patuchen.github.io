@@ -117,6 +117,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
   margin-bottom: 24px; padding-bottom: 24px;
   border-bottom: 1px solid var(--rose-light);
 }
+.pub[hidden], .year-group[hidden] { display: none; }
 .pub:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 .pub-title {
   font-size: 15px; font-weight: 500; color: var(--text);
@@ -134,6 +135,17 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
 .pub-authors { font-size: 13px; color: var(--text-light); line-height: 1.55; margin-bottom: 3px; }
 .pub-authors strong { color: var(--text-mid); font-weight: 500; }
 .pub-venue { font-size: 13px; font-style: italic; color: var(--text-light); }
+.research { max-width: 700px; margin-bottom: 36px; }
+.research h2 { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 15px; font-weight: 600; color: var(--rose); margin-bottom: 10px; }
+.research p { font-size: 15.5px; line-height: 1.8; color: var(--text-mid); }
+.research p + p { margin-top: 12px; }
+.pub-page .page-title { margin-bottom: 24px; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.topic-chip { font: inherit; font-size: 13px; color: var(--rose-dark); background: #fff; border: 1px solid var(--border); border-radius: 100px; padding: 4px 14px; cursor: pointer; transition: all .15s; }
+.topic-chip:hover { border-color: var(--rose); }
+.topic-chip[aria-pressed="true"] { background: var(--rose-dark); border-color: var(--rose-dark); color: #fff; }
+.posters-note { margin-bottom: 40px; font-size: 14px; color: var(--text-light); }
+.posters-note a { color: var(--rose-dark); }
 .service { margin-top: 56px; }
 .scholar-link { margin-top: 40px; font-size: 13px; color: var(--text-light); }
 .scholar-link a { color: var(--rose-dark); }
@@ -161,12 +173,18 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
 
 <div class="pub-page">
   <h1 class="page-title">Publications</h1>
-  <p style="margin-top:-32px; margin-bottom:48px; font-size:14px; color:var(--text-light);">Some of these also have <a href="posters.html" style="color:var(--rose-dark);">posters</a>.</p>
+  <div class="research">
+    <h2>What I work on</h2>
+    <p>I try to bridge the gap between "this model scored well on benchmarks" and "this model is actually useful". Hallucinations definitely make models less useful: I chuckled when a model recommended a 5 km hike that was actually 10 km (and hiked it anyway), but I was less amused paying a parking fine after a model assured me I could park in that spot for free, as long as it was under 2 hours. That is why my thesis is about hallucinations: how to find them in generated text, even when there is no gold answer to compare against, and whether the metrics, people, and LLMs doing the judging can be trusted. This rabbit hole was deeper than I thought and there are still many questions unanswered. For example, are the models producing fewer errors or are we just getting worse at spotting them?</p>
+    <p>Rather than making evaluation for English better and making models hallucinate less in English, I decided it was better to go multilingual, because the problem is so much worse in other languages and deserves attention. Through our work on the WMT multilingual instruction shared task, we try to measure the quality gap between languages. I see that as the first step to making AI more useful to everyone, not just the people who speak English.</p>
+  </div>
+  <div class="topics" id="topics" role="group" aria-label="Filter publications by topic"></div>
+  <p class="posters-note">Some of these also have <a href="posters.html">posters</a>.</p>
 
   <div class="year-group">
     <div class="year-label">2026</div>
 
-    <div class="pub">
+    <div class="pub" data-topics="eval multi">
       <div class="pub-title">
         <a href="https://aclanthology.org/2026.wmt-main.50.pdf" target="_blank" rel="noopener">Findings of the WMT26 Multilingual Instruction Shared Task: Small Models Are Not Yet Polyglots</a>
       </div>
@@ -174,7 +192,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">Proceedings of WMT26, pp. 1024–1045</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="multi">
       <div class="pub-title">
         <a href="https://aclanthology.org/2026.wmt-main.130.pdf" target="_blank" rel="noopener">CUNI-UFAL at WMT26 Multilingual Instruction Shared Task</a>
       </div>
@@ -182,7 +200,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">Proceedings of WMT26, pp. 1949–1958</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="eval multi">
       <div class="pub-title">
         <a href="https://scholar.google.com/citations?user=XApspCQAAAAJ" target="_blank">Are LLM Judges Language-Neutral? A Cross-Lingual Meta-Evaluation on Multilingual Summarization</a>
       </div>
@@ -190,7 +208,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">INLG 2026, pp. 1022–1040</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="multi halluc">
       <div class="pub-title">
         <a href="https://scholar.google.com/citations?user=XApspCQAAAAJ" target="_blank">CAP: Contrastive Activation Patching for Locating, Comparing, and Steering Neurons in Multilingual LLMs</a>
       </div>
@@ -198,7 +216,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">INLG 2026 (demo), pp. 1–3</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="eval">
       <div class="pub-title">
         <a href="https://aclanthology.org/2026.cl-3.12.pdf" target="_blank" rel="noopener">Justify Your Prompts!</a>
       </div>
@@ -206,7 +224,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">Computational Linguistics 52(3), pp. 1317–1329</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="multi speech">
       <div class="pub-title">
         <a href="https://aclanthology.org/2026.tacl-1.89.pdf" target="_blank" rel="noopener">Hearing to Translate: The Effectiveness of Speech Modality Integration into LLMs</a>
       </div>
@@ -214,7 +232,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">Transactions of the Association for Computational Linguistics (TACL) 14, pp. 1963–1992</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="eval">
       <div class="pub-title">
         <a href="https://aclanthology.org/2026.retroeval-main.8.pdf" target="_blank" rel="noopener">Never Truly Out of Fashion: A Retrospective Look at Evaluation in NLG</a>
       </div>
@@ -222,7 +240,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">1st Symposium on Natural Language Generation Evaluations, pp. 63–72</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="halluc eval">
       <div class="pub-title">
         <a href="https://aclanthology.org/2026.lrec-1.782.pdf" target="_blank" rel="noopener">HotelCheckSpan: A Benchmark Dataset for LLM Faithfulness</a>
       </div>
@@ -230,7 +248,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">LREC 2026, pp. 9973–9987</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="multi">
       <div class="pub-title">
         <a href="https://aclanthology.org/2026.findings-eacl.38.pdf" target="_blank" rel="noopener">How Important is &#8216;Perfect&#8217; English for Machine Translation Prompts?</a>
       </div>
@@ -238,7 +256,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">Findings of EACL 2026, pp. 760–777</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="eval">
       <div class="pub-title">
         <a href="https://aclanthology.org/2026.mme-main.1.pdf" target="_blank" rel="noopener">LLMs as Span Annotators: A Comparative Study of LLMs and Humans</a>
       </div>
@@ -250,7 +268,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
   <div class="year-group">
     <div class="year-label">2025</div>
 
-    <div class="pub">
+    <div class="pub" data-topics="halluc eval">
       <div class="pub-title">
         <a href="https://aclanthology.org/2025.inlg-main.4.pdf" target="_blank" rel="noopener">Do My Eyes Deceive Me? A Survey of Human Evaluations of Hallucinations in NLG</a>
       </div>
@@ -258,7 +276,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">INLG 2025</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="halluc eval">
       <div class="pub-title">
         <a href="https://aclanthology.org/2025.findings-emnlp.1363.pdf" target="_blank" rel="noopener">Real-World Summarization: When Evaluation Reaches Its Limits</a>
       </div>
@@ -266,7 +284,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">Findings of EMNLP 2025</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="multi eval">
       <div class="pub-title">
         <a href="https://aclanthology.org/2025.wmt-1.23.pdf" target="_blank" rel="noopener">Findings of the WMT25 Multilingual Instruction Shared Task: Persistent Hurdles in Reasoning, Generation, and Evaluation</a>
       </div>
@@ -274,7 +292,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">Proceedings of WMT25, pp. 414–435</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="eval">
       <div class="pub-title">
         <a href="https://aclanthology.org/2025.gem-1.55.pdf" target="_blank" rel="noopener">ReproHum #0669-08: Reproducing Sentiment Transfer Evaluation</a>
       </div>
@@ -286,7 +304,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
   <div class="year-group">
     <div class="year-label">2024</div>
 
-    <div class="pub">
+    <div class="pub" data-topics="eval">
       <div class="pub-title">
         <a href="https://aclanthology.org/2024.eacl-long.5.pdf" target="_blank" rel="noopener">Leak, Cheat, Repeat: Data Contamination and Evaluation Malpractices in Closed-Source LLMs</a>
         <span class="pub-badge">Best Paper · EACL 2024</span>
@@ -295,7 +313,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">EACL 2024</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="eval">
       <div class="pub-title">
         <a href="https://aclanthology.org/2024.inlg-main.44.pdf" target="_blank" rel="noopener">Automatic Metrics in Natural Language Generation: A Survey of Current Evaluation Practices</a>
         <span class="pub-badge">Best Evaluation Paper · INLG 2024</span>
@@ -304,7 +322,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">INLG 2024</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="eval halluc">
       <div class="pub-title">
         <a href="https://aclanthology.org/2024.inlg-demos.5.pdf" target="_blank" rel="noopener">factgenie: A Framework for Span-Based Evaluation of Generated Texts</a>
       </div>
@@ -312,7 +330,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">INLG 2024 (demo)</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="eval">
       <div class="pub-title">
         <a href="https://aclanthology.org/2024.humeval-1.20.pdf" target="_blank" rel="noopener">ReproHum #0043-4: Evaluating Summarization Models — Impact of Education and Language Proficiency on Reproducibility</a>
       </div>
@@ -320,7 +338,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">4th Workshop on Human Evaluation of NLP Systems (HumEval), 2024</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="halluc speech">
       <div class="pub-title">
         <a href="https://aclanthology.org/2024.yrrsds-1.8.pdf" target="_blank" rel="noopener">Faithfulness of Natural Language Generation</a>
       </div>
@@ -332,7 +350,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
   <div class="year-group">
     <div class="year-label">2022–2023</div>
 
-    <div class="pub">
+    <div class="pub" data-topics="theatre">
       <div class="pub-title">
         <a href="https://aclanthology.org/2022.wnu-1.4.pdf" target="_blank" rel="noopener">GPT-2-Based Human-in-the-Loop Theatre Play Script Generation</a>
       </div>
@@ -340,7 +358,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">4th Workshop on Narrative Understanding (WNU2022), pp. 29–37</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="theatre">
       <div class="pub-title">
         <a href="https://aclanthology.org/2022.inlg-demos.4.pdf" target="_blank" rel="noopener">THEaiTRobot: An Interactive Tool for Generating Theatre Play Scripts</a>
       </div>
@@ -348,7 +366,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">INLG 2022 (demo), pp. 10–13</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="theatre">
       <div class="pub-title">
         <a href="https://ufal.mff.cuni.cz/books/preview/2022-schmidtova_full.pdf" target="_blank" rel="noopener">THEaiTRE: Generating Theatre Play Scripts Using Artificial Intelligence</a>
       </div>
@@ -356,7 +374,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">Book, ÚFAL Books, Charles University, 2022</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="eval speech">
       <div class="pub-title">
         <a href="https://aclanthology.org/2023.dstc-1.14.pdf" target="_blank" rel="noopener">Three Ways of Using Large Language Models to Evaluate Chat</a>
       </div>
@@ -364,7 +382,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">DSTC 2023</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="theatre speech">
       <div class="pub-title">
         <a href="https://arxiv.org/pdf/2206.08425" target="_blank" rel="noopener">DialogueScript: Using Dialogue Agents to Produce a Script</a>
       </div>
@@ -372,7 +390,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">arXiv:2206.08425, 2022</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="halluc eval">
       <div class="pub-title">
         <a href="https://aclanthology.org/2023.acl-srw.48.pdf" target="_blank" rel="noopener">Semantic Accuracy in Natural Language Generation: A Thesis Proposal</a>
       </div>
@@ -384,7 +402,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
   <div class="year-group">
     <div class="year-label">2020–2021</div>
 
-    <div class="pub">
+    <div class="pub" data-topics="theatre">
       <div class="pub-title">
         <a href="https://arxiv.org/pdf/2102.08892" target="_blank" rel="noopener">THEaiTRE 1.0: Interactive Generation of Theatre Play Scripts</a>
       </div>
@@ -392,7 +410,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">arXiv:2102.08892, 2021</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="theatre">
       <div class="pub-title">
         <a href="https://arxiv.org/pdf/2006.14668" target="_blank" rel="noopener">THEaiTRE: Artificial Intelligence to Write a Theatre Play</a>
       </div>
@@ -400,7 +418,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
       <div class="pub-venue">arXiv:2006.14668, 2020</div>
     </div>
 
-    <div class="pub">
+    <div class="pub" data-topics="speech">
       <div class="pub-title">
         <a href="https://dspace.cuni.cz/bitstream/20.500.11956/109059/1/130266813.pdf" target="_blank" rel="noopener">A Chatbot for the Banking Domain</a>
       </div>
@@ -462,6 +480,27 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  var topics=[['eval','Evaluation'],['halluc','Hallucination'],['multi','Multilingual & MT'],['speech','Dialogue & speech'],['theatre','Theatre generation']];
+  var box=document.getElementById('topics'); if(!box) return;
+  var pubs=[].slice.call(document.querySelectorAll('.pub[data-topics]'));
+  var groups=[].slice.call(document.querySelectorAll('.year-group')).filter(function(g){return g.querySelector('.pub[data-topics]');});
+  var active=null, chips=[];
+  function render(){
+    pubs.forEach(function(p){ p.hidden = !!active && p.dataset.topics.split(' ').indexOf(active)<0; });
+    groups.forEach(function(g){ g.hidden = !g.querySelector('.pub[data-topics]:not([hidden])'); });
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', String((c.dataset.k||null)===active)); });
+  }
+  [[null,'All']].concat(topics).forEach(function(t){
+    var b=document.createElement('button'); b.type='button'; b.className='topic-chip'; b.textContent=t[1];
+    if(t[0]) b.dataset.k=t[0];
+    b.addEventListener('click',function(){ active = (t[0]===active)? null : t[0]; render(); });
+    box.appendChild(b); chips.push(b);
+  });
+  render();
+})();
+</script>
 <script>(function(){var u='patricia.schmidtova',d='gmail.com',a=u+'@'+d;document.querySelectorAll('.footer-email-js').forEach(function(e){e.href='mailto:'+a;if(e.dataset.show){e.textContent=a;}});})();</script>
 </body>
 </html>

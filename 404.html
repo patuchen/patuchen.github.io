@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Page not found — Patrícia Schmidtová</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:         #fdf5f5;
+  --bg-alt:     #f9eeee;
+  --rose:       #ab4659;
+  --rose-dark:  #8b3a3a;
+  --rose-light: #f0d8d8;
+  --border:     #e8d5d5;
+  --text:       #2a1010;
+  --text-mid:   #4a3535;
+  --text-light: #8a6060;
+  --max:        920px;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Nav */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(253,245,245,0.93);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--max); margin: 0 auto;
+  padding: 0 40px; height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-name {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-size: 17px; font-weight: 600; color: var(--text);
+  text-decoration: none; letter-spacing: -0.01em;
+}
+.nav-links { display: flex; gap: 2px; align-items: center; }
+.nav-links a {
+  text-decoration: none;
+  font-family: 'Barlow', sans-serif;
+  font-size: 14px; font-weight: 400; color: var(--text-mid);
+  padding: 6px 14px; border-radius: 4px;
+  transition: background .15s, color .15s;
+}
+.nav-links a:hover { background: var(--rose-light); color: var(--rose-dark); }
+.nav-links a.active { color: var(--rose-dark); font-weight: 500; }
+.nav-blog { font-size: 14px; color: var(--text-light); padding: 6px 14px; }
+
+/* Footer */
+footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
+.footer-inner {
+  max-width: var(--max); margin: 0 auto;
+  padding: 28px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-name {
+  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-size: 14px; font-weight: 600; color: var(--text-mid);
+}
+.footer-links { display: flex; gap: 20px; }
+.footer-links a {
+  text-decoration: none; font-size: 13px; color: var(--text-light);
+  transition: color .15s;
+}
+.footer-links a:hover { color: var(--rose); }
+
+@media (max-width: 680px) {
+  .nav-inner { padding: 0 20px; }
+  .nav-name { font-size: 15px; white-space: nowrap; }
+  .nav-links a, .nav-blog { padding: 6px 7px; font-size: 13px; }
+  .footer-inner { padding: 24px 20px; }
+  .footer-links { flex-wrap: wrap; gap: 8px 16px; }
+}
+@media (max-width: 400px) {
+  .nav-inner { padding: 0 16px; }
+  .nav-name { font-size: 14px; }
+  .nav-links { gap: 0; }
+  .nav-links a, .nav-blog { padding: 6px 5px; font-size: 12.5px; }
+}
+
+/* Page */
+.nf { max-width: var(--max); margin: 0 auto; padding: 96px 40px 120px; }
+.nf-code { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 96px; font-weight: 600; line-height: 1; color: var(--rose); letter-spacing: -0.02em; }
+.nf h1 { font-family: 'Barlow Semi Condensed', sans-serif; font-size: 32px; font-weight: 600; margin: 8px 0 18px; letter-spacing: -0.01em; }
+.nf p { font-size: 16px; line-height: 1.8; color: var(--text-mid); max-width: 520px; }
+.nf p.aside { font-style: italic; font-weight: 300; color: var(--text-light); margin-top: 10px; }
+.nf a.btn { display: inline-block; margin-top: 30px; text-decoration: none; font-size: 13.5px; font-weight: 500; color: var(--rose-dark); border: 1px solid var(--border); padding: 7px 16px; border-radius: 4px; background: #fff; transition: all .15s; }
+.nf a.btn:hover { background: var(--rose-dark); color: #fff; border-color: var(--rose-dark); }
+@media (max-width: 680px) { .nf { padding: 56px 20px 80px; } .nf-code { font-size: 72px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-name" href="/">Patrícia Schmidtová</a>
+    <div class="nav-links">
+      <a href="/">About</a>
+      <a href="/publications.html">Publications</a>
+      <a href="/news.html">News</a>
+      <a href="/Schmidtova_CV.pdf">CV</a>
+    </div>
+  </div>
+</nav>
+
+<div class="nf">
+  <div class="nf-code">404</div>
+  <h1>This page does not exist.</h1>
+  <p>I asked a language model about it and it assured me, with great confidence, that the page is right here. It is not.</p>
+  <p class="aside">See? Hallucinations still exist.</p>
+  <a class="btn" href="/">Back to the homepage</a>
+</div>
+
+</body>
+</html>
