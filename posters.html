@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Conference posters by Patrícia Schmidtová.">
 <title>Posters — Patrícia Schmidtová</title>
+<link rel="canonical" href="https://patuchen.github.io/posters.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Posters — Patrícia Schmidtová">
+<meta property="og:description" content="Conference posters by Patrícia Schmidtová.">
+<meta property="og:url" content="https://patuchen.github.io/posters.html">
+<meta property="og:image" content="https://patuchen.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,6 +132,8 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
   transition: box-shadow .2s;
 }
 .poster-card:hover { box-shadow: 0 4px 20px rgba(43,16,16,.08); }
+.poster-btn { display:block; width:100%; padding:0; border:0; background:none; cursor:pointer; }
+.poster-btn:focus-visible, .lightbox-close:focus-visible { outline:3px solid var(--rose); outline-offset:3px; }
 .poster-img {
   display: block;
   width: 100%;
@@ -215,7 +224,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
   <div class="poster-grid">
 
     <div class="poster-card">
-      <img class="poster-img" src="posters/justify-your-prompts-thumb.jpg" data-full="posters/justify-your-prompts.jpg" alt="Poster: Justify Your Prompts!" loading="lazy" onclick="openLightbox(this.dataset.full, this.alt)">
+      <button type="button" class="poster-btn" aria-label="Enlarge poster" onclick="openLightbox(this.firstElementChild.dataset.full, this.firstElementChild.alt, this)"><img class="poster-img" src="posters/justify-your-prompts-thumb.jpg" data-full="posters/justify-your-prompts.jpg" alt="Poster: Justify Your Prompts!" loading="lazy"></button>
       <div class="poster-meta">
         <div class="poster-title">Justify Your Prompts!</div>
         <div class="poster-venue">Last Words, Computational Linguistics 2026</div>
@@ -227,7 +236,7 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
     </div>
 
     <div class="poster-card">
-      <img class="poster-img" src="posters/never-truly-out-of-fashion-thumb.jpg" data-full="posters/never-truly-out-of-fashion.jpg" alt="Poster: Never Truly Out of Fashion: A Retrospective Look at Evaluation in NLG" loading="lazy" onclick="openLightbox(this.dataset.full, this.alt)">
+      <button type="button" class="poster-btn" aria-label="Enlarge poster" onclick="openLightbox(this.firstElementChild.dataset.full, this.firstElementChild.alt, this)"><img class="poster-img" src="posters/never-truly-out-of-fashion-thumb.jpg" data-full="posters/never-truly-out-of-fashion.jpg" alt="Poster: Never Truly Out of Fashion: A Retrospective Look at Evaluation in NLG" loading="lazy"></button>
       <div class="poster-meta">
         <div class="poster-title">Never Truly Out of Fashion: A Retrospective Look at Evaluation in NLG</div>
         <div class="poster-venue">1st Symposium on Natural Language Generation Evaluations, 2026</div>
@@ -242,8 +251,8 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
 </div>
 
 <!-- Lightbox for full-size viewing -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Poster, enlarged" onclick="closeLightbox()">
+  <button class="lightbox-close" aria-label="Close" onclick="closeLightbox()">×</button>
   <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
 </div>
 
@@ -260,15 +269,19 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
 </footer>
 
 <script>
-function openLightbox(src, alt) {
+var lastFocus=null;
+function openLightbox(src, alt, trigger) {
+  lastFocus = trigger || null;
   var im = document.getElementById('lightbox-img');
   im.src = src; im.alt = alt || '';
   document.getElementById('lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
+  document.querySelector('.lightbox-close').focus();
 }
 function closeLightbox() {
   document.getElementById('lightbox').classList.remove('open');
   document.body.style.overflow = '';
+  if (lastFocus) { lastFocus.focus(); lastFocus = null; }
 }
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') closeLightbox();
