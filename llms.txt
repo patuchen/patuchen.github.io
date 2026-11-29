@@ -1,6 +1,6 @@
 # Patrícia Schmidtová
 
-> NLP researcher (also written Patricia Schmidtova) working on evaluating generated text: LLM hallucination detection without gold references, multilingual evaluation and machine translation, dialogue systems and speech. On the job market for research scientist roles in industry.
+> NLP researcher (also written Patricia Schmidtova) working on evaluation and benchmarking of generated text and LLMs: hallucination detection without gold references, multilingual evaluation and machine translation, dialogue systems and speech. On the job market for research scientist roles in industry.
 
 Before research, seven years in industry leading NLP deliveries to clients, mostly process automation. Organized the WMT 2026 shared task on multilingual instruction following; co-chair of the EACL 2027 Student Research Workshop.
 
@@ -15,6 +15,7 @@ Before research, seven years in industry leading NLP deliveries to clients, most
 - [Google Scholar](https://scholar.google.com/citations?user=XApspCQAAAAJ)
 - [GitHub](https://github.com/patuchen)
 - [LinkedIn](https://www.linkedin.com/in/patricia-schmidtova/)
+- [ORCID](https://orcid.org/0009-0008-5516-798X)
 
 ## Selected papers
 - [Findings of the WMT26 Multilingual Instruction Shared Task](https://aclanthology.org/2026.wmt-main.50/)
