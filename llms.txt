@@ -1,0 +1,24 @@
+# Patrícia Schmidtová
+
+> NLP researcher (also written Patricia Schmidtova) working on evaluating generated text: LLM hallucination detection without gold references, multilingual evaluation and machine translation, dialogue systems and speech. On the job market for research scientist roles in industry.
+
+Before research, seven years in industry leading NLP deliveries to clients, mostly process automation. Organized the WMT 2026 shared task on multilingual instruction following; co-chair of the EACL 2027 Student Research Workshop.
+
+## Pages
+- [About](https://patuchen.github.io/): short bio and selected work
+- [Publications](https://patuchen.github.io/publications.html): full list with authors and PDF links, filterable by topic
+- [News](https://patuchen.github.io/news.html): recent updates
+- [Posters](https://patuchen.github.io/posters.html): conference posters
+- [CV (PDF)](https://patuchen.github.io/Schmidtova_CV.pdf)
+
+## Profiles
+- [Google Scholar](https://scholar.google.com/citations?user=XApspCQAAAAJ)
+- [GitHub](https://github.com/patuchen)
+- [LinkedIn](https://www.linkedin.com/in/patricia-schmidtova/)
+
+## Selected papers
+- [Findings of the WMT26 Multilingual Instruction Shared Task](https://aclanthology.org/2026.wmt-main.50/)
+- [Automatic Metrics in Natural Language Generation: A Survey of Current Evaluation Practices](https://aclanthology.org/2024.inlg-main.44/) (INLG 2024, Best Evaluation Paper)
+- [Leak, Cheat, Repeat: Data Contamination and Evaluation Malpractices in Closed-Source LLMs](https://aclanthology.org/2024.eacl-long.5/) (EACL 2024, Best Paper)
+
+Contact: use the email link on the website.
