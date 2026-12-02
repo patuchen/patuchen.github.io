@@ -16,6 +16,8 @@ Before research, seven years in industry leading NLP deliveries to clients, most
 - [GitHub](https://github.com/patuchen)
 - [LinkedIn](https://www.linkedin.com/in/patricia-schmidtova/)
 - [ORCID](https://orcid.org/0009-0008-5516-798X)
+- [ACL Anthology](https://aclanthology.org/people/patricia-schmidtova/)
+- [Semantic Scholar](https://www.semanticscholar.org/author/Patr%C3%ADcia-Schmidtov%C3%A1/2065780715)
 
 ## Selected papers
 - [Findings of the WMT26 Multilingual Instruction Shared Task](https://aclanthology.org/2026.wmt-main.50/)
