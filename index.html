@@ -170,6 +170,45 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
   .hero-name { font-size: 40px; }
 }
 
+/* Wide layout: photo beside the intro, Selected work in a full-width row below */
+@media (min-width: 900px) {
+  .hero-text { display: contents; }
+  #about { column-gap: 68px; row-gap: 0; }
+  .hero-name { grid-column: 1; grid-row: 1; }
+  .hero-subtitle { grid-column: 1; grid-row: 2; }
+  .hero-bio { grid-column: 1; grid-row: 3; }
+  .hero-photo { grid-column: 2; grid-row: 1 / span 3; }
+  .selected { grid-column: 1 / -1; grid-row: 4; max-width: none; margin-top: 8px; }
+  .hero-links { grid-column: 1 / -1; grid-row: 5; }
+}
+
+/* Larger screens: scale the layout up (below 1400px nothing changes) */
+@media (min-width: 1400px) {
+  :root { --max: 1120px; }
+  .nav-name { font-size: 19px; }
+  .nav-links a { font-size: 15px; }
+  .page-title { font-size: 38px; }
+  #about { grid-template-columns: 1fr 260px; column-gap: 88px; }
+  .hero-name { font-size: 68px; }
+  .hero-subtitle { font-size: 21px; }
+  .hero-bio { font-size: 17px; max-width: 720px; }
+  .selected-title { font-size: 16px; }
+  .selected-venue, .selected-more { font-size: 14px; }
+  .hero-photo { width: 260px; height: 317px; }
+  .hero-links a { font-size: 15px; }
+}
+@media (min-width: 1900px) {
+  :root { --max: 1280px; }
+  .nav-name { font-size: 20px; }
+  .nav-links a { font-size: 16px; }
+  .page-title { font-size: 42px; }
+  #about { grid-template-columns: 1fr 300px; column-gap: 104px; }
+  .hero-name { font-size: 76px; }
+  .hero-subtitle { font-size: 23px; }
+  .hero-bio { font-size: 18px; max-width: 800px; }
+  .selected-title { font-size: 17px; }
+  .hero-photo { width: 300px; height: 366px; }
+}
 </style>
 <script type="application/ld+json">
 {

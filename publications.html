@@ -161,6 +161,29 @@ footer { border-top: 1px solid var(--border); background: var(--bg-alt); }
   .pub-page { padding: 40px 20px; }
 }
 
+/* Larger screens: scale the layout up (below 1400px nothing changes) */
+@media (min-width: 1400px) {
+  :root { --max: 1120px; }
+  .nav-name { font-size: 19px; }
+  .nav-links a { font-size: 15px; }
+  .page-title { font-size: 38px; }
+  .pub-title { font-size: 17px; }
+  .pub-authors, .pub-venue { font-size: 14.5px; }
+  .year-label { font-size: 14.5px; }
+  .research { max-width: 940px; }
+  .research p { font-size: 17px; }
+  .topic-chip { font-size: 14.5px; }
+}
+@media (min-width: 1900px) {
+  :root { --max: 1280px; }
+  .nav-name { font-size: 20px; }
+  .nav-links a { font-size: 16px; }
+  .page-title { font-size: 42px; }
+  .pub-title { font-size: 18px; }
+  .pub-authors, .pub-venue { font-size: 15.5px; }
+  .research { max-width: 1040px; }
+  .research p { font-size: 18px; }
+}
 </style>
 </head>
 <body>
